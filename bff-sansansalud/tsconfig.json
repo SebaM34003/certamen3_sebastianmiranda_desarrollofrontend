@@ -1,0 +1,40 @@
+{
+  // Configuración del compilador de TypeScript.
+  // TypeScript es JavaScript con "tipos"; los navegadores y Node no lo entienden
+  // directamente, así que este archivo define cómo traducirlo a JavaScript normal.
+  "compilerOptions": {
+    // Formato de módulos de salida: "commonjs" es el que usa Node.js de forma clásica (require/exports).
+    "module": "commonjs",
+    // Versión de JavaScript a generar (ES2021 es moderna y la soporta Node).
+    "target": "ES2021",
+    // No genera archivos .d.ts (descripciones de tipos), porque esto es una app, no una librería.
+    "declaration": false,
+    // Quita los comentarios del código compilado (en /dist). No afecta a tus archivos originales.
+    "removeComments": true,
+    // Estas dos opciones son necesarias para los decoradores de NestJS (@Controller, @Injectable, @Get...).
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    // Facilitan importar librerías como axios con "import axios from 'axios'".
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    // Genera mapas que permiten ver errores con la línea del archivo .ts original, no del .js compilado.
+    "sourceMap": true,
+    // Carpeta donde se guarda el código compilado.
+    "outDir": "./dist",
+    // Carpeta donde está el código fuente.
+    "rootDir": "./src",
+    // Acelera las compilaciones siguientes reutilizando el trabajo anterior.
+    "incremental": true,
+    // No revisa los tipos de las librerías externas (compila más rápido).
+    "skipLibCheck": true,
+    // Solo incluye los tipos de Node.js.
+    "types": ["node"],
+    // Activa las revisiones estrictas de TypeScript (detecta más errores antes de ejecutar).
+    "strict": true,
+    // Excepción a "strict": permite declarar propiedades en clases sin darles valor inicial.
+    // Es lo que permite que los DTO sean solo "plantillas" con campos y sin constructor.
+    "strictPropertyInitialization": false
+  },
+  // Qué archivos compilar: todo lo que esté dentro de la carpeta src.
+  "include": ["src/**/*"]
+}
